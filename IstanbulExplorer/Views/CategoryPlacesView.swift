@@ -14,6 +14,7 @@ struct CategoryPlacesView: View {
                     ExplorerArtwork(photo: place.photo)
                         .frame(width: 114, height: 86)
                         .clipShape(RoundedRectangle(cornerRadius: 10))
+                        .allowsHitTesting(false)
                     VStack(alignment: .leading, spacing: 5) {
                         Text(place.name).font(.system(.headline, design: .serif))
                         Text(place.summary).font(.subheadline).foregroundStyle(.secondary)

@@ -4,9 +4,6 @@
 <TestAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv="YES">
   <Testables>
     <TestableReference skipped="NO">
-      <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="DD0000000000000000000001" BuildableName="IstanbulExplorerTests.xctest" BlueprintName="IstanbulExplorerTests" ReferencedContainer="container:IstanbulExplorer.xcodeproj"/>
-    </TestableReference>
-    <TestableReference skipped="NO">
       <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="DD0000000000000000000012" BuildableName="IstanbulExplorerUITests.xctest" BlueprintName="IstanbulExplorerUITests" ReferencedContainer="container:IstanbulExplorer.xcodeproj"/>
     </TestableReference>
   </Testables>

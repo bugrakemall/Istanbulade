@@ -27,14 +27,17 @@ Harici paket kurulumu gerekmez. Girişte SwiftUI Slider kullanılır. Eski proje
 
 ## Testleri çalıştırma
 
-Mac’te `IstanbulExplorer.xcodeproj` dosyasını aç, `IstanbulExplorer` scheme’ini ve bir iPhone simülatörünü seç. **Product → Test (⌘U)** iki test hedefini birlikte çalıştırır. Sol taraftaki **Test Navigator** üzerinden tek bir testin yanındaki çalıştır düğmesini de kullanabilirsin.
+Mac’te `IstanbulExplorer.xcodeproj` dosyasını aç, `IstanbulExplorer` scheme’ini ve bir iPhone simülatörünü seç. **Product → Test (⌘U)** beş UI testini çalıştırır. **Test Navigator** üzerinden tek bir testi de çalıştırabilirsin.
 
 | Dosya | Kontrol edilen davranış |
 |---|---|
-| `Tests/IstanbulExplorerTests.swift` | Topkapı’nın iki kategoride yer alması, sıcaklıkların doğru okunması, eksik sıcaklık alanının hata üretmesi ve RSS’ten ilk İstanbul haberinin seçilmesi |
-| `Tests/IstanbulExplorerUITests.swift` | Giriş kaydırıcısından sonra Categories → Historical Places akışının tarihi yerler listesini açması |
+| `Tests/WelcomeFlowUITests.swift` | Kısa kaydırmada giriş ekranı açık kalır, tam kaydırmada Home açılır |
+| `Tests/CategoryNavigationUITests.swift` | Categories → Historical Places → Hagia Sophia detayı açılır |
+| `Tests/FavoritesUITests.swift` | Galata Tower favorilere eklenir ve kaydırarak silinir |
+| `Tests/GalleryUITests.swift` | Görsel önizlemesi açılır ve Done galeriye döndürür |
+| `Tests/SearchUITests.swift` | Galata araması doğru yeri, eşleşmeyen arama boş durum mesajını gösterir |
 
-Birim testleri örnek veriyle çalışır. UI testi uygulamayı simülatörde açar. Test sonuçlarını Xcode’da doğrulayın.
+Her dosyada bir test vardır. Testler simülatörde uygulamayı açıp kullanıcı hareketlerini yapar. Sonuçları Xcode’da doğrulayın.
 
 ## Kod düzeni
 

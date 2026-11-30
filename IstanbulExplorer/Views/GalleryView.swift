@@ -12,12 +12,15 @@ struct GalleryView: View {
             LazyVGrid(columns: columns, spacing: 8) {
                 ForEach(GalleryPhoto.all) { photo in
                     Button { selected = photo } label: {
-                        ExplorerArtwork(photo: photo.id)
+                        Color.clear
                             .aspectRatio(1.55, contentMode: .fit)
+                            .overlay { ExplorerArtwork(photo: photo.id).allowsHitTesting(false) }
                             .clipShape(RoundedRectangle(cornerRadius: 9))
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(photo.title)
+                    .accessibilityIdentifier("gallery.photo.\(photo.id)")
                 }
             }
             .padding(14)
@@ -41,6 +44,7 @@ struct GalleryView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 14))
                     Text(photo.title)
                         .font(.system(.title2, design: .serif).bold())
+                        .accessibilityIdentifier("gallery.preview.title")
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .padding(16)

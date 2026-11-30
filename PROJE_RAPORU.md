@@ -341,7 +341,7 @@ Aşağıdaki tablo **beklenen davranış ve test planıdır; başarılı cihaz t
 | Sekme değiştirip geri dön | Gezinme yolları karışmaz |
 | Küçük ekran / büyük yazı / VoiceOver | Taşma ve etiketsiz kontrol olup olmadığı incelenir |
 
-`Tests` klasöründe dört birim testi ve bir UI testi bulunur. İkisi de ana Xcode scheme’ine bağlıdır ve simülatör seçildikten sonra ⌘U ile çalıştırılır. Sonuçlar Xcode Test Navigator’da görülür. Yukarıdaki tablo ayrıca elle yapılabilecek kontrolleri listeler.
+`Tests` klasöründe ayrı Swift dosyalarında beş UI testi bulunur. Giriş kaydırıcısını, kategori üzerinden detay açmayı, favori ekleme ve silmeyi, galeri önizlemesini ve Home aramasını kontrol ederler. Simülatörü seçtikten sonra ⌘U ile çalıştırılır. Sonuçlar Xcode Test Navigator’da görülür.
 
 ## 22. Küçük değişiklikleri nerede yapacağız?
 

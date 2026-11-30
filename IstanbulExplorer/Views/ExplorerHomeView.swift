@@ -5,6 +5,7 @@ struct ExplorerHomeView: View {
     @State private var showSearch = false
     @State private var query = ""
     @State private var showAll = false
+    @FocusState private var searchFocused: Bool
 
     private let cream = Color(red: 0.98, green: 0.96, blue: 0.91)
     private let navy = Color(red: 0.06, green: 0.15, blue: 0.25)
@@ -17,27 +18,32 @@ struct ExplorerHomeView: View {
         let matches = ExplorerPlace.all.filter { place in
             term.isEmpty || place.name.localizedStandardContains(term)
         }
-        return showAll || !term.isEmpty ? matches : ExplorerPlace.popular
+        return showSearch || showAll ? matches : ExplorerPlace.popular
     }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 13) {
                 header
-                hero
+                if !showSearch {
+                    hero
+                        .allowsHitTesting(false)
 
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("What do you want to explore?")
-                        .font(.system(.headline, design: .serif))
-                    ExplorerCategoryCards()
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("What do you want to explore?")
+                            .font(.system(.headline, design: .serif))
+                        ExplorerCategoryCards()
+                    }
                 }
 
-                popularPlaces
+                placeGrid
 
-                // Hava durumu solda, haber kartı sağda görünür.
-                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
-                    WeatherCard()
-                    NewsCard()
+                if !showSearch {
+                    // Hava durumu solda, haber kartı sağda görünür.
+                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
+                        WeatherCard()
+                        NewsCard()
+                    }
                 }
             }
             .padding(14)
@@ -61,10 +67,14 @@ struct ExplorerHomeView: View {
                     Button {
                         showSearch.toggle()
                         // Aramayı kapatınca eski metin sonucu filtrelemeye devam etmesin.
-                        if !showSearch { query = "" }
+                        if !showSearch {
+                            query = ""
+                            searchFocused = false
+                        }
                     } label: {
                         Image(systemName: showSearch ? "xmark" : "magnifyingglass")
                             .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(showSearch ? "Close search" : "Search places")
@@ -74,6 +84,9 @@ struct ExplorerHomeView: View {
                 // $query, yazılan metni State'e aktarır; sonuçlar ayrıca bir arama tuşu istemez.
                 TextField("Search places", text: $query)
                     .textFieldStyle(.roundedBorder)
+                    .accessibilityIdentifier("home.placeSearch")
+                    .focused($searchFocused)
+                    .onAppear { searchFocused = true }
             }
         }
     }
@@ -93,13 +106,14 @@ struct ExplorerHomeView: View {
             .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 
-    private var popularPlaces: some View {
+    private var placeGrid: some View {
         VStack(alignment: .leading, spacing: 8) {
             Grid(alignment: .leading, horizontalSpacing: 6) {
                 GridRow {
-                    Text("Popular Places").font(.system(.headline, design: .serif))
+                    Text(showSearch ? "Search Results" : "Popular Places")
+                        .font(.system(.headline, design: .serif))
                         .frame(maxWidth: .infinity, alignment: .leading)
-                    if query.isEmpty {
+                    if !showSearch {
                         Button(showAll ? "Show less" : "See all") { showAll.toggle() }
                             .font(.subheadline)
                     }
@@ -112,16 +126,18 @@ struct ExplorerHomeView: View {
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
                 ForEach(visiblePlaces) { place in
                     NavigationLink(value: place) {
-                        ExplorerArtwork(photo: place.photo)
-                            .frame(height: 112)
-                            .overlay(alignment: .bottomLeading) {
-                                Text(place.name).font(.caption.bold())
-                                    .foregroundStyle(.white)
-                                    .padding(6)
-                                    .background(.black.opacity(0.65), in: RoundedRectangle(cornerRadius: 5))
-                                    .padding(6)
+                        Text(place.name).font(.caption.bold())
+                            .foregroundStyle(.white)
+                            .padding(6)
+                            .background(.black.opacity(0.65), in: RoundedRectangle(cornerRadius: 5))
+                            .padding(6)
+                            .frame(maxWidth: .infinity, minHeight: 112, alignment: .bottomLeading)
+                            .background {
+                                ExplorerArtwork(photo: place.photo)
+                                    .allowsHitTesting(false)
                             }
                             .clipShape(RoundedRectangle(cornerRadius: 10))
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(place.name)

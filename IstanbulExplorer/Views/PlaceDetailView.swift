@@ -20,11 +20,13 @@ struct PlaceDetailView: View {
                 ExplorerArtwork(photo: place.photo)
                     .frame(height: 265)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
+                    .allowsHitTesting(false)
 
                 VStack(alignment: .leading, spacing: 5) {
                     Text(place.name)
                         .font(.system(.largeTitle, design: .serif).bold())
                         .accessibilityAddTraits(.isHeader)
+                        .accessibilityIdentifier("place.detail.title")
                     Label(place.location, systemImage: "mappin.circle.fill")
                         .font(.subheadline)
                 }
@@ -43,6 +45,7 @@ struct PlaceDetailView: View {
                         .background(.white, in: RoundedRectangle(cornerRadius: 12))
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("place.openGallery")
             }
             .padding(16)
             .frame(maxWidth: 500)

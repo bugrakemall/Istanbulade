@@ -19,6 +19,7 @@ struct FavoritesView: View {
                         ExplorerArtwork(photo: place.photo)
                             .frame(width: 78, height: 72)
                             .clipShape(RoundedRectangle(cornerRadius: 9))
+                            .allowsHitTesting(false)
                         VStack(alignment: .leading, spacing: 5) {
                             Text(place.name).font(.system(.headline, design: .serif))
                             Text(place.location).font(.caption).foregroundStyle(.secondary)
