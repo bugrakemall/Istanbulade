@@ -19,6 +19,12 @@ Mac'te bu klasördeki `IstanbulExplorer.xcodeproj` dosyasını Xcode ile aç. Is
 
 Harici paket kurulumu gerekmez. Girişte SwiftUI Slider kullanılır. Eski projedeki SlideButton hatası devam ederse bu sürümü ayrı klasöre indirip onun xcodeproj dosyasını aç; eski pencereyi kapat.
 
+## Xcode önizlemeleri
+
+İlgili Swift dosyasını aç ve **Canvas → Resume** ile dosyanın sonundaki `#Preview` bloğunu çalıştır. Home ve sekmeleri gezmek için `App/ExplorerMainView.swift` içindeki **Home ve sekmeler** önizlemesini kullan. Bu önizlemede Categories sekmesine geçip bir karttan yer listesine gidebilirsin. Ana ekrandaki haber ve hava durumu kartlarının veri göstermesi için internet bağlantısı gerekir.
+
+`Views/CategoriesView.swift` kartların tasarımını tek başına gösterir. `Views/CategoryPlacesView.swift` Historical Places listesini, `Views/PlaceDetailView.swift` Ayasofya detayını açar.
+
 ## Testleri çalıştırma
 
 Mac’te `IstanbulExplorer.xcodeproj` dosyasını aç, `IstanbulExplorer` scheme’ini ve bir iPhone simülatörünü seç. **Product → Test (⌘U)** iki test hedefini birlikte çalıştırır. Sol taraftaki **Test Navigator** üzerinden tek bir testin yanındaki çalıştır düğmesini de kullanabilirsin.

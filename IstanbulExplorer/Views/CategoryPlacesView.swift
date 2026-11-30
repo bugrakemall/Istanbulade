@@ -37,3 +37,12 @@ struct CategoryPlacesView: View {
         .toolbarBackground(.hidden, for: .tabBar)
     }
 }
+
+#Preview("Historical Places listesi") {
+    NavigationStack {
+        CategoryPlacesView(category: .historical)
+            .navigationDestination(for: ExplorerPlace.self) { place in
+                PlaceDetailView(place: place)
+            }
+    }
+}

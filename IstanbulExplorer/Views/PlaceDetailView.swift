@@ -77,3 +77,11 @@ struct PlaceDetailView: View {
         savedFavorites = updated.joined(separator: "|")
     }
 }
+
+#Preview("Ayasofya detayı") {
+    NavigationStack {
+        if let place = ExplorerPlace.popular.first {
+            PlaceDetailView(place: place)
+        }
+    }
+}

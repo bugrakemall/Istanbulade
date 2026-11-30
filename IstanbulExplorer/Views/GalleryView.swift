@@ -71,3 +71,9 @@ private struct GalleryPhoto: Identifiable {
         GalleryPhoto(id: 9, title: "Breakfast by the Bosphorus")
     ]
 }
+
+#Preview("Galeri") {
+    NavigationStack {
+        GalleryView()
+    }
+}

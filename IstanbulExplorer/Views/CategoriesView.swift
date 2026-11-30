@@ -49,3 +49,7 @@ struct CategoriesView: View {
         .background(Color(red: 0.98, green: 0.96, blue: 0.91).ignoresSafeArea())
     }
 }
+
+#Preview("Kategori kartları") {
+    CategoriesView(onSelect: { _ in })
+}

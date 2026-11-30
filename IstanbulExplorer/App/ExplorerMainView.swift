@@ -54,3 +54,7 @@ struct ExplorerMainView: View {
         .preferredColorScheme(.light)
     }
 }
+
+#Preview("Home ve sekmeler") {
+    ExplorerMainView()
+}

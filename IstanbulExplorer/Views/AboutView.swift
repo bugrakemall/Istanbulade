@@ -55,3 +55,9 @@ struct AboutView: View {
         .padding(.vertical, 8)
     }
 }
+
+#Preview("Hakkında") {
+    NavigationStack {
+        AboutView()
+    }
+}

@@ -58,3 +58,12 @@ struct FavoritesView: View {
             .filter { !removed.contains($0) }.joined(separator: "|")
     }
 }
+
+#Preview("Favoriler") {
+    NavigationStack {
+        FavoritesView()
+            .navigationDestination(for: ExplorerPlace.self) { place in
+                PlaceDetailView(place: place)
+            }
+    }
+}

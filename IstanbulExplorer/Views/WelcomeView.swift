@@ -51,3 +51,7 @@ struct WelcomeView: View {
         .preferredColorScheme(.dark)
     }
 }
+
+#Preview("Karşılama ekranı") {
+    WelcomeView(onExplore: {})
+}
