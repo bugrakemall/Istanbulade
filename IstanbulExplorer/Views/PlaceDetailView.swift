@@ -32,6 +32,7 @@ struct PlaceDetailView: View {
                 }
 
                 Text(place.guide).font(.system(.body, design: .serif))
+                    .fixedSize(horizontal: false, vertical: true)
                 AudioGuideView()
 
                 // Burada değer yerine doğrudan hedef View verilir; galeri tüm yerler için ortaktır.

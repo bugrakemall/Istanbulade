@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct CategoryPlacesView: View {
+    @Environment(\.dynamicTypeSize) private var textSize
     // Önceki ekrandan seçilen kategori gelir; bu ekranda değiştirilmez.
     let category: ExplorerCategory
     private let cream = Color(red: 0.98, green: 0.96, blue: 0.91)
@@ -11,14 +12,17 @@ struct CategoryPlacesView: View {
         List(ExplorerPlace.all.filter { $0.categories.contains(category) }) { place in
             NavigationLink(value: place) {
                 HStack(spacing: 12) {
-                    ExplorerArtwork(photo: place.photo)
-                        .frame(width: 114, height: 86)
-                        .clipShape(RoundedRectangle(cornerRadius: 10))
-                        .allowsHitTesting(false)
+                    if !textSize.isAccessibilitySize {
+                        ExplorerArtwork(photo: place.photo)
+                            .frame(width: 114, height: 86)
+                            .clipShape(RoundedRectangle(cornerRadius: 10))
+                            .allowsHitTesting(false)
+                    }
                     VStack(alignment: .leading, spacing: 5) {
                         Text(place.name).font(.system(.headline, design: .serif))
                         Text(place.summary).font(.subheadline).foregroundStyle(.secondary)
                     }
+                    .fixedSize(horizontal: false, vertical: true)
                 }
                 .contentShape(Rectangle())
             }

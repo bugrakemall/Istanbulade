@@ -2,6 +2,7 @@ import SafariServices
 import SwiftUI
 
 struct NewsCard: View {
+    @Environment(\.dynamicTypeSize) private var textSize
     @State private var headline: IstanbulHeadline?
     @State private var loaded = false
     @State private var failed = false
@@ -17,7 +18,10 @@ struct NewsCard: View {
                 Button {
                     showArticle = true
                 } label: {
-                    Text(headline.title).font(.caption.bold()).lineLimit(3)
+                    Text(headline.title)
+                        .font(.caption.bold())
+                        .lineLimit(textSize.isAccessibilitySize ? nil : 3)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 Text("Source: TRT Haber").font(.caption2)
             } else if failed {

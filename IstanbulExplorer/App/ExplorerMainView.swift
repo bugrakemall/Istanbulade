@@ -58,3 +58,8 @@ struct ExplorerMainView: View {
 #Preview("Home ve sekmeler") {
     ExplorerMainView()
 }
+
+#Preview("Home ve sekmeler · büyük yazı") {
+    ExplorerMainView()
+        .dynamicTypeSize(.accessibility3)
+}

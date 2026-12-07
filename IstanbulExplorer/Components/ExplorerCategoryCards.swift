@@ -1,11 +1,11 @@
 import SwiftUI
 
 struct ExplorerCategoryCards: View {
-    // Aynı genişlikte üç sütun: ana ekrandaki küçük kategori kısayolları.
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: 8), count: 3)
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
-        LazyVGrid(columns: columns, spacing: 8) {
+        let count = textSize.isAccessibilitySize ? 1 : 3
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: count), spacing: 8) {
             // Enum'daki tüm kategorileri dolaşır; yeni bir kategori elle kart kopyalamayı gerektirmez.
             ForEach(ExplorerCategory.allCases) { category in
                 NavigationLink(value: category) {
@@ -14,6 +14,7 @@ struct ExplorerCategoryCards: View {
                         Text(category.rawValue)
                             .font(.system(.caption, design: .serif).weight(.semibold))
                             .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                     .padding(6)
                     .frame(maxWidth: .infinity, minHeight: 82)

@@ -19,6 +19,8 @@ struct CategoriesView: View {
                         HStack {
                             Text(category.rawValue)
                                 .font(.system(.title3, design: .serif).bold())
+                                .fixedSize(horizontal: false, vertical: true)
+                                .layoutPriority(1)
                             Spacer()
                             Image(systemName: "chevron.right").font(.subheadline)
                         }

@@ -25,6 +25,15 @@ Harici paket kurulumu gerekmez. Girişte SwiftUI Slider kullanılır. Eski proje
 
 `Views/CategoriesView.swift` kartların tasarımını tek başına gösterir. `Views/CategoryPlacesView.swift` Historical Places listesini, `Views/PlaceDetailView.swift` Ayasofya detayını açar.
 
+## Sunumdan önce kontrol
+
+1. Mac’te güncel `IstanbulExplorer.xcodeproj` dosyasını aç ve iPhone simülatörü seç. **Run (⌘R)** ile uygulamayı başlat.
+2. Home’da aramaya `Galata` yaz. **Categories → Historical Places** üzerinden Ayasofya detayını ve galeriyi aç. Bir yer ekleyip **Favorites** listesini, ardından **About** ekranını kontrol et.
+3. Canvas’ta **Home ve sekmeler · büyük yazı** önizlemesini aç. Büyük yazı ayarında Home kartları tek sütuna geçer, Favoriler ve kategori listeleri yer adına daha fazla alan ayırır. Normal sunum görünümü için simülatörün sistem yazı boyutunu varsayılan ayara getir.
+4. **Product → Test (⌘U)** ile bu sürümün beş UI testini çalıştır ve Test Navigator’daki sonuçları kaydet.
+
+Hava durumu ve haber kartları internet bağlantısı kullanır. Kodda yer alan bir hata mesajını göstermeniz gerekirse karttaki **Try again** düğmesini deneyin.
+
 ## Testleri çalıştırma
 
 Mac’te `IstanbulExplorer.xcodeproj` dosyasını aç, `IstanbulExplorer` scheme’ini ve bir iPhone simülatörünü seç. **Product → Test (⌘U)** beş UI testini çalıştırır. **Test Navigator** üzerinden tek bir testi de çalıştırabilirsin.

@@ -2,6 +2,7 @@ import SwiftUI
 
 // Statik tanıtım ekranı; kayıt, ağ isteği veya kullanıcı hesabı içermez.
 struct AboutView: View {
+    @Environment(\.dynamicTypeSize) private var textSize
     private let cream = Color(red: 0.98, green: 0.96, blue: 0.91)
 
     var body: some View {
@@ -11,11 +12,15 @@ struct AboutView: View {
                     .frame(height: 210)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
 
-                Text("Istanbul Explorer helps you discover the history, culture and beauty of Istanbul. Explore landmarks, browse the gallery and keep your favorite places in your own collection.")
-                    .font(.system(.body, design: .serif))
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Discover Istanbul’s history, culture and beauty.")
+                    Text("Explore landmarks, browse the gallery and save your favorite places.")
+                }
+                .font(.system(.body, design: .serif))
+                .fixedSize(horizontal: false, vertical: true)
 
                 // Ortak feature fonksiyonu ile aynı görünümde üç bilgi kutusu çizilir.
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 3)) {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: textSize.isAccessibilitySize ? 1 : 3)) {
                     feature("Photo gallery", icon: "camera.fill")
                     feature("Saved places", icon: "heart.fill")
                     feature("Easy to use", icon: "iphone")

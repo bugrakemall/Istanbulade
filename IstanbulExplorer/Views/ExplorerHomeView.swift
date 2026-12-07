@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ExplorerHomeView: View {
+    @Environment(\.dynamicTypeSize) private var textSize
     // Bu üç değer yalnızca ana ekranın görünümünü yönetir; diske yazılmaz.
     @State private var showSearch = false
     @State private var query = ""
@@ -9,6 +10,10 @@ struct ExplorerHomeView: View {
 
     private let cream = Color(red: 0.98, green: 0.96, blue: 0.91)
     private let navy = Color(red: 0.06, green: 0.15, blue: 0.25)
+
+    private var cardColumns: [GridItem] {
+        Array(repeating: GridItem(.flexible()), count: textSize.isAccessibilitySize ? 1 : 2)
+    }
 
     // Hesaplanan özellik: sorgu veya gösterim durumu değişince güncel listeyi üretir.
     private var visiblePlaces: [ExplorerPlace] {
@@ -40,7 +45,7 @@ struct ExplorerHomeView: View {
 
                 if !showSearch {
                     // Hava durumu solda, haber kartı sağda görünür.
-                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
+                    LazyVGrid(columns: cardColumns, spacing: 10) {
                         WeatherCard()
                         NewsCard()
                     }
@@ -92,42 +97,46 @@ struct ExplorerHomeView: View {
     }
 
     private var hero: some View {
-        ExplorerArtwork(photo: 0)
-            .frame(height: 225)
-            .overlay(alignment: .bottomLeading) {
-                ZStack(alignment: .bottomLeading) {
-                    LinearGradient(colors: [.black.opacity(0.66), .clear], startPoint: .bottom, endPoint: .center)
-                    Text("Explore\nDiscover\nExperience")
-                        .font(.system(.title2, design: .serif).bold())
-                        .foregroundStyle(.white)
-                        .padding(16)
-                }
+        Text("Explore\nDiscover\nExperience")
+            .font(.system(.title2, design: .serif).bold())
+            .foregroundStyle(.white)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(16)
+            .frame(maxWidth: .infinity, minHeight: 225, alignment: .bottomLeading)
+            .background {
+                ExplorerArtwork(photo: 0)
+                    .overlay {
+                        LinearGradient(colors: [.black.opacity(0.66), .clear],
+                                       startPoint: .bottom, endPoint: .center)
+                    }
             }
             .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 
     private var placeGrid: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Grid(alignment: .leading, horizontalSpacing: 6) {
-                GridRow {
-                    Text(showSearch ? "Search Results" : "Popular Places")
-                        .font(.system(.headline, design: .serif))
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    if !showSearch {
-                        Button(showAll ? "Show less" : "See all") { showAll.toggle() }
-                            .font(.subheadline)
-                    }
+            let headingLayout = textSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+                : AnyLayout(HStackLayout(spacing: 6))
+            headingLayout {
+                Text(showSearch ? "Search Results" : "Popular Places")
+                    .font(.system(.headline, design: .serif))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                if !showSearch {
+                    Button(showAll ? "Show less" : "See all") { showAll.toggle() }
+                        .font(.subheadline)
                 }
             }
             if visiblePlaces.isEmpty {
                 Text("No matching places.").foregroundStyle(.secondary)
             }
-            // İki esnek sütun; kart, ExplorerPlace değerini NavigationStack'e gönderir.
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
+            // Büyük yazıda sütun sayısı azalır; kart açılınca seçilen yer aktarılır.
+            LazyVGrid(columns: cardColumns, spacing: 10) {
                 ForEach(visiblePlaces) { place in
                     NavigationLink(value: place) {
                         Text(place.name).font(.caption.bold())
                             .foregroundStyle(.white)
+                            .fixedSize(horizontal: false, vertical: true)
                             .padding(6)
                             .background(.black.opacity(0.65), in: RoundedRectangle(cornerRadius: 5))
                             .padding(6)
