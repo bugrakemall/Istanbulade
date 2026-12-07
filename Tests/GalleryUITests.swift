@@ -30,4 +30,17 @@ final class GalleryUITests: XCTestCase {
         XCTAssertTrue(photo.isHittable)
         XCTAssertFalse(app.staticTexts["gallery.preview.title"].exists)
     }
+
+    @MainActor
+    private func enterHome(in app: XCUIApplication) throws {
+        let slider = app.sliders["welcome.slider"]
+        let readySlider = try XCTUnwrap(slider.waitForExistence(timeout: 10) ? slider : nil,
+                                       "Giriş kaydırıcısı bulunamadı.")
+        let start = readySlider.coordinate(withNormalizedOffset: CGVector(dx: 0.05, dy: 0.5))
+        let end = readySlider.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.5))
+        start.press(forDuration: 0.15, thenDragTo: end)
+
+        let home = app.tabBars.buttons["Home"]
+        _ = try XCTUnwrap(home.waitForExistence(timeout: 5) ? home : nil, "Home açılmadı.")
+    }
 }

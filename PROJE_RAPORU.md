@@ -205,9 +205,9 @@ Değerle gezinme için modeller Hashable'dır. Tüm uygulama adına tutulan ayr�
 
 Üç State değeri vardır: `showSearch` arama kutusunu, `query` yazılan metni, `showAll` tüm yerlerin gösterilip gösterilmeyeceğini tutar. `cream` ve `navy` tekrar kullanılan sabit renklerdir.
 
-`visiblePlaces` hesaplanan özelliği, sorgunun başındaki ve sonundaki boşlukları temizler; isimlerde `localizedStandardContains` ile eşleşme arar. Boş aramada başlangıçta iki popüler yer görünür. See all seçildiyse veya arama metni varsa eşleşen ana liste kullanılır. Sonuç yoksa açıklama yazısı gösterilir. İnternette veya konumlarda arama yapılmaz.
+`visiblePlaces`, arama veya See all açıkken `ExplorerPlace.search(_:)` metodunu çağırır. Metot sorgunun başındaki ve sonundaki boşlukları temizler ve `localizedStandardContains` ile yer adlarında eşleşme arar. Normal açılışta iki popüler yer görünür. Sonuç yoksa açıklama yazısı gösterilir.
 
-Arama düğmesi alanı açıp kapatır; kapatınca metin temizlenir. TextField `$query` ile bağlıdır, ayrı bir arama tuşu gerektirmez. See all / Show less yalnızca `showAll` değerini değiştirir. İçerik, `header`, `hero` ve `popularPlaces` adlı küçük görünüm parçalarına ayrılarak body kısaltılmıştır.
+Arama düğmesi alanı açıp kapatır. Kapatınca metin temizlenir. TextField `$query` ile bağlıdır ve yazarken sonuçları günceller. See all / Show less `showAll` değerini değiştirir. Ana ekranda `header`, `hero` ve `placeGrid` görünüm parçaları kullanılır.
 
 Popular Places altındaki `WeatherCard`, açıldığında `.task` ile `IstanbulWeather.fetch()` fonksiyonunu çağırır. `URLSession` İstanbul koordinatlarıyla Open-Meteo’ya istek gönderir. `JSONDecoder`, yanıtın `current` bölümündeki iki sıcaklığı Swift değerlerine çevirir. Kart yüklenirken bekleme göstergesi, hata oluşursa Try again düğmesi gösterir.
 
@@ -341,7 +341,7 @@ Aşağıdaki tablo **beklenen davranış ve test planıdır; başarılı cihaz t
 | Sekme değiştirip geri dön | Gezinme yolları karışmaz |
 | Küçük ekran / büyük yazı / VoiceOver | Taşma ve etiketsiz kontrol olup olmadığı incelenir |
 
-`Tests` klasöründe ayrı Swift dosyalarında beş UI testi bulunur. Giriş kaydırıcısını, kategori üzerinden detay açmayı, favori ekleme ve silmeyi, galeri önizlemesini ve Home aramasını kontrol ederler. Simülatörü seçtikten sonra ⌘U ile çalıştırılır. Sonuçlar Xcode Test Navigator’da görülür.
+`Tests` klasöründe ayrı Swift dosyalarında üç birim testi, bir performans testi ve bir UI testi bulunur. Birim testleri giriş eşiğini, kategori filtresini ve favori kaydını sınar. Performans testi, arama metodunun sabit bir iş yükünde geçen süresini ölçer. Galeri testi simülatörde önizlemeyi açıp kapatır. Simülatörü seçtikten sonra ⌘U ile çalıştırılır. Sonuçlar Xcode Test Navigator’da görülür.
 
 ## 22. Küçük değişiklikleri nerede yapacağız?
 

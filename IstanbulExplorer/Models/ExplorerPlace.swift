@@ -46,6 +46,26 @@ struct ExplorerPlace: Identifiable, Hashable {
     // Bu küçük örnekte benzersiz isim kimliktir. İsim değişirse eski favori eşleşmesi kaybolur.
     var id: String { name }
 
+    static func places(in category: ExplorerCategory) -> [ExplorerPlace] {
+        all.filter { $0.categories.contains(category) }
+    }
+
+    static func search(_ query: String) -> [ExplorerPlace] {
+        let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        return all.filter { term.isEmpty || $0.name.localizedStandardContains(term) }
+    }
+
+    // Favoriler, UserDefaults'a dik çizgiyle ayrılmış tek bir metin olarak yazılır.
+    func togglingFavorite(in savedIDs: String) -> String {
+        var ids = savedIDs.split(separator: "|").map(String.init)
+        if ids.contains(id) {
+            ids.removeAll { $0 == id }
+        } else {
+            ids.append(id)
+        }
+        return ids.joined(separator: "|")
+    }
+
     private static let hagiaSophia = ExplorerPlace(
         name: "Hagia Sophia", summary: "A historic landmark in Sultanahmet.",
         location: "Sultanahmet, Istanbul",

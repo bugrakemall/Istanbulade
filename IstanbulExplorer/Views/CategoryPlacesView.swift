@@ -8,8 +8,7 @@ struct CategoryPlacesView: View {
 
     var body: some View {
         // Yalnızca açılan kategoriye ait kayıtlı yerleri gösteriyoruz.
-        // $0, filter içindeki sıradaki yerdir; kategoriyi içeriyorsa listede kalır.
-        List(ExplorerPlace.all.filter { $0.categories.contains(category) }) { place in
+        List(ExplorerPlace.places(in: category)) { place in
             NavigationLink(value: place) {
                 HStack(spacing: 12) {
                     if !textSize.isAccessibilitySize {

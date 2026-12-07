@@ -34,10 +34,14 @@ struct SlideToExplore: View {
         // Sürükleme devam ediyorsa erken çık; yalnızca bırakılınca aşağıya geç.
         guard !isEditing else { return }
         // Yolun en az %90'ı tamamlandıysa üst ekranın verdiği işlemi çağır.
-        if position >= 0.9 {
+        if Self.canEnter(at: position) {
             onExplore()
         } else {
             position = 0
         }
+    }
+
+    nonisolated static func canEnter(at position: Double) -> Bool {
+        position >= 0.9
     }
 }

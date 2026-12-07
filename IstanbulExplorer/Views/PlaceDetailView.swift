@@ -71,14 +71,7 @@ struct PlaceDetailView: View {
     }
 
     private func toggleFavorite() {
-        var updated = favorites
-        if isFavorite {
-            updated.removeAll { $0 == place.id }
-        } else {
-            updated.append(place.id)
-        }
-        // Dizi tekrar tek metne çevrilir; AppStorage yeni değeri kalıcı olarak yazar.
-        savedFavorites = updated.joined(separator: "|")
+        savedFavorites = place.togglingFavorite(in: savedFavorites)
     }
 }
 

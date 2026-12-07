@@ -17,13 +17,7 @@ struct ExplorerHomeView: View {
 
     // Hesaplanan özellik: sorgu veya gösterim durumu değişince güncel listeyi üretir.
     private var visiblePlaces: [ExplorerPlace] {
-        // Baş ve sondaki boşlukları temizler; arama yalnızca kayıtlı yer isimlerinde yapılır.
-        let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        // Arama yoksa ana ekranda önce iki popüler yer gösterilir.
-        let matches = ExplorerPlace.all.filter { place in
-            term.isEmpty || place.name.localizedStandardContains(term)
-        }
-        return showSearch || showAll ? matches : ExplorerPlace.popular
+        showSearch || showAll ? ExplorerPlace.search(query) : ExplorerPlace.popular
     }
 
     var body: some View {

@@ -30,23 +30,23 @@ Harici paket kurulumu gerekmez. Girişte SwiftUI Slider kullanılır. Eski proje
 1. Mac’te güncel `IstanbulExplorer.xcodeproj` dosyasını aç ve iPhone simülatörü seç. **Run (⌘R)** ile uygulamayı başlat.
 2. Home’da aramaya `Galata` yaz. **Categories → Historical Places** üzerinden Ayasofya detayını ve galeriyi aç. Bir yer ekleyip **Favorites** listesini, ardından **About** ekranını kontrol et.
 3. Sunum sürümü yazıyı uygulama kökünde iOS’un standart `.large` boyutuyla sınırlar. Daha küçük sistem boyutları kullanılabilir. Büyük yazı yerleşimini ayrı görmek için Canvas’ta **Home ve sekmeler · büyük yazı** önizlemesini aç.
-4. **Product → Test (⌘U)** ile bu sürümün beş UI testini çalıştır ve Test Navigator’daki sonuçları kaydet.
+4. **Product → Test (⌘U)** ile üç birim testini, bir performans testini ve bir UI testini çalıştır. Test Navigator’daki sonuçları kaydet.
 
 Hava durumu ve haber kartları internet bağlantısı kullanır. Kodda yer alan bir hata mesajını göstermeniz gerekirse karttaki **Try again** düğmesini deneyin.
 
 ## Testleri çalıştırma
 
-Mac’te `IstanbulExplorer.xcodeproj` dosyasını aç, `IstanbulExplorer` scheme’ini ve bir iPhone simülatörünü seç. **Product → Test (⌘U)** beş UI testini çalıştırır. **Test Navigator** üzerinden tek bir testi de çalıştırabilirsin.
+Mac’te `IstanbulExplorer.xcodeproj` dosyasını aç, `IstanbulExplorer` scheme’ini ve bir iPhone simülatörünü seç. **Product → Test (⌘U)** iki test hedefindeki beş testi çalıştırır. **Test Navigator** üzerinden tek bir testi de çalıştırabilirsin.
 
 | Dosya | Kontrol edilen davranış |
 |---|---|
-| `Tests/WelcomeFlowUITests.swift` | Kısa kaydırmada giriş ekranı açık kalır, tam kaydırmada Home açılır |
-| `Tests/CategoryNavigationUITests.swift` | Categories → Historical Places → Hagia Sophia detayı açılır |
-| `Tests/FavoritesUITests.swift` | Galata Tower favorilere eklenir ve kaydırarak silinir |
-| `Tests/GalleryUITests.swift` | Görsel önizlemesi açılır ve Done galeriye döndürür |
-| `Tests/SearchUITests.swift` | Galata araması doğru yeri, eşleşmeyen arama boş durum mesajını gösterir |
+| `Tests/WelcomeThresholdTests.swift` | Birim · %89 girişe izin vermez, %90 izin verir |
+| `Tests/CategoryFilterTests.swift` | Birim · Museums filtresi Topkapı’yı bulur, Galata’yı eler |
+| `Tests/FavoriteToggleTests.swift` | Birim · Galata eklenir, tekrar seçildiğinde çıkarılır ve Ayasofya kaydı korunur |
+| `Tests/SearchPerformanceTests.swift` | Performans · Arama metodunu her ölçüm turunda 1.000 kez çağırıp geçen süreyi kaydeder |
+| `Tests/GalleryUITests.swift` | UI · Görsel önizlemesi açılır ve Done galeriye döndürür |
 
-Her dosyada bir test vardır. Testler simülatörde uygulamayı açıp kullanıcı hareketlerini yapar. Sonuçları Xcode’da doğrulayın.
+Her dosyada bir test vardır. Birim ve performans testleri uygulamanın kullandığı metotları çağırır. Galeri UI testi simülatörde kullanıcı hareketlerini yapar. Arama hızını sürümler arasında karşılaştırmak için Xcode’da aynı simülatörde ilk ölçümü referans olarak kaydet.
 
 ## Kod düzeni
 
