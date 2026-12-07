@@ -341,7 +341,7 @@ Aşağıdaki tablo **beklenen davranış ve test planıdır; başarılı cihaz t
 | Sekme değiştirip geri dön | Gezinme yolları karışmaz |
 | Küçük ekran / büyük yazı / VoiceOver | Taşma ve etiketsiz kontrol olup olmadığı incelenir |
 
-`Tests` klasöründe ayrı Swift dosyalarında üç birim testi, bir performans testi ve bir UI testi bulunur. Birim testleri giriş eşiğini, kategori filtresini ve favori kaydını sınar. Performans testi, arama metodunun sabit bir iş yükünde geçen süresini ölçer. Galeri testi simülatörde önizlemeyi açıp kapatır. Simülatörü seçtikten sonra ⌘U ile çalıştırılır. Sonuçlar Xcode Test Navigator’da görülür.
+`Tests` klasöründe ayrı Swift dosyalarında iki birim testi, bir süre ölçümü, bir bellek ölçümü ve bir UI testi bulunur. Birim testleri giriş eşiğini ve favori kaydını sınar. Süre testi aramayı, bellek testi on galeri görselinin oluşturulmasını ölçer. Galeri UI testi simülatörde önizlemeyi açıp kapatır. Simülatörü seçtikten sonra ⌘U ile çalıştırılır. Sonuçlar Xcode Test Navigator’da görülür.
 
 ## 22. Küçük değişiklikleri nerede yapacağız?
 

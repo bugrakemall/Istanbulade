@@ -30,7 +30,7 @@ Harici paket kurulumu gerekmez. Girişte SwiftUI Slider kullanılır. Eski proje
 1. Mac’te güncel `IstanbulExplorer.xcodeproj` dosyasını aç ve iPhone simülatörü seç. **Run (⌘R)** ile uygulamayı başlat.
 2. Home’da aramaya `Galata` yaz. **Categories → Historical Places** üzerinden Ayasofya detayını ve galeriyi aç. Bir yer ekleyip **Favorites** listesini, ardından **About** ekranını kontrol et.
 3. Sunum sürümü yazıyı uygulama kökünde iOS’un standart `.large` boyutuyla sınırlar. Daha küçük sistem boyutları kullanılabilir. Büyük yazı yerleşimini ayrı görmek için Canvas’ta **Home ve sekmeler · büyük yazı** önizlemesini aç.
-4. **Product → Test (⌘U)** ile üç birim testini, bir performans testini ve bir UI testini çalıştır. Test Navigator’daki sonuçları kaydet.
+4. **Product → Test (⌘U)** ile iki birim testini, süre ve bellek ölçümlerini ve galeri UI testini çalıştır. Test Navigator’daki sonuçları kaydet.
 
 Hava durumu ve haber kartları internet bağlantısı kullanır. Kodda yer alan bir hata mesajını göstermeniz gerekirse karttaki **Try again** düğmesini deneyin.
 
@@ -41,12 +41,12 @@ Mac’te `IstanbulExplorer.xcodeproj` dosyasını aç, `IstanbulExplorer` scheme
 | Dosya | Kontrol edilen davranış |
 |---|---|
 | `Tests/WelcomeThresholdTests.swift` | Birim · %89 girişe izin vermez, %90 izin verir |
-| `Tests/CategoryFilterTests.swift` | Birim · Museums filtresi Topkapı’yı bulur, Galata’yı eler |
+| `Tests/GalleryMemoryTests.swift` | Bellek · On galeri görselini oluştururken fiziksel bellek kullanımındaki farkı ölçer |
 | `Tests/FavoriteToggleTests.swift` | Birim · Galata eklenir, tekrar seçildiğinde çıkarılır ve Ayasofya kaydı korunur |
 | `Tests/SearchPerformanceTests.swift` | Performans · Arama metodunu her ölçüm turunda 1.000 kez çağırıp geçen süreyi kaydeder |
 | `Tests/GalleryUITests.swift` | UI · Görsel önizlemesi açılır ve Done galeriye döndürür |
 
-Her dosyada bir test vardır. Birim ve performans testleri uygulamanın kullandığı metotları çağırır. Galeri UI testi simülatörde kullanıcı hareketlerini yapar. Arama hızını sürümler arasında karşılaştırmak için Xcode’da aynı simülatörde ilk ölçümü referans olarak kaydet.
+Her dosyada bir test vardır. Galeri UI testi simülatörde kullanıcı hareketlerini yapar. Arama süresini ve galeri bellek kullanımını sürümler arasında karşılaştırmak için aynı simülatörde ilk ölçümleri referans olarak kaydet. Bellek testi görsel oluşturma işleminin başı ile sonu arasındaki farkı ölçer.
 
 ## Kod düzeni
 
