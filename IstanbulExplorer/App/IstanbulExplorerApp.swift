@@ -24,13 +24,17 @@ struct IstanbulExplorerApp: App {
     var body: some Scene {
         // WindowGroup, uygulamanın ana ekran içeriğini oluşturur.
         WindowGroup {
-            if isExploring {
-                ExplorerMainView()
-                    .defaultAppStorage(storage)
-            } else {
-                // Alt ekrana bir işlem (closure) veriyoruz; kaydırma tamamlanınca çalışır.
-                WelcomeView { isExploring = true }
+            Group {
+                if isExploring {
+                    ExplorerMainView()
+                        .defaultAppStorage(storage)
+                } else {
+                    // Alt ekrana bir işlem (closure) veriyoruz; kaydırma tamamlanınca çalışır.
+                    WelcomeView { isExploring = true }
+                }
             }
+            // Sunum sürümünde metin, iOS'un standart boyutunun üzerine çıkmaz.
+            .dynamicTypeSize(...DynamicTypeSize.large)
         }
     }
 }
