@@ -25,10 +25,3 @@ final class CategoryFilterUnitTests: XCTestCase {
         XCTAssertFalse(historical.contains { $0.name == "Bosphorus Bridge" })
     }
 }
-
-extension CategoryFilterUnitTests {
-    // Yardımcı: bir kategorideki yerlerin isimlerini döndürür.
-    private func placeNames(in category: ExplorerCategory) -> [String] {
-        ExplorerPlace.places(in: category).map(\.name)
-    }
-}

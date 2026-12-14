@@ -39,10 +39,3 @@ final class NewsParserPerformanceTests: XCTestCase {
         return Data(rss.utf8)
     }
 }
-
-extension NewsParserPerformanceTests {
-    // Yardımcı: tek bir RSS <item> satırı üretir.
-    private func makeItem(title: String, link: String) -> String {
-        "<item><title>\(title)</title><link>\(link)</link></item>\n"
-    }
-}

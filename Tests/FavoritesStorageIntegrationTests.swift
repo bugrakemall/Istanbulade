@@ -47,10 +47,3 @@ final class FavoritesStorageIntegrationTests: XCTestCase {
         XCTAssertEqual(favorites.first?.location, "Sultanahmet, Istanbul")
     }
 }
-
-extension FavoritesStorageIntegrationTests {
-    // Yardımcı: "A|B" biçimindeki kaydı isim dizisine çevirir.
-    private func savedIDs(from text: String) -> [String] {
-        text.split(separator: "|").map(String.init)
-    }
-}

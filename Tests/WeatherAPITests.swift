@@ -72,10 +72,3 @@ private final class MockWeatherServer: URLProtocol {
 
     override func stopLoading() {}
 }
-
-extension WeatherAPITests {
-    // Yardımcı: verilen sıcaklıklarla sahte Open-Meteo JSON cevabı üretir.
-    private func sampleJSON(temperature: Double, feelsLike: Double) -> String {
-        "{\"current\": {\"temperature_2m\": \(temperature), \"apparent_temperature\": \(feelsLike)}}"
-    }
-}
