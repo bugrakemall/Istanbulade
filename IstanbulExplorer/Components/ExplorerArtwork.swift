@@ -29,3 +29,10 @@ struct ExplorerArtwork: View {
         .accessibilityHidden(true)
     }
 }
+
+extension ExplorerArtwork {
+    // Fotoğraf numarasının hangi görsel koleksiyonunda olduğunu döndürür.
+    static func assetName(for photo: Int) -> String {
+        photo < 4 ? "ExplorerScenes" : photo < 6 ? "HistoricalScenes" : "GalleryScenes"
+    }
+}

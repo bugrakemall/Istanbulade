@@ -55,3 +55,10 @@ struct CategoriesView: View {
 #Preview("Kategori kartları") {
     CategoriesView(onSelect: { _ in })
 }
+
+extension CategoriesView {
+    // Bir kategoride kaç yer bulunduğunu döndürür.
+    static func placeCount(for category: ExplorerCategory) -> Int {
+        ExplorerPlace.places(in: category).count
+    }
+}

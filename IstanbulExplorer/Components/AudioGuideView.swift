@@ -16,3 +16,10 @@ struct AudioGuideView: View {
         .disabled(true)
     }
 }
+
+extension AudioGuideView {
+    // Sesli rehber düğmesinde görünen başlığı döndürür.
+    static func buttonTitle() -> String {
+        "Play Audio Guide"
+    }
+}

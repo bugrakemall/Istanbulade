@@ -44,3 +44,13 @@ final class GalleryUITests: XCTestCase {
         _ = try XCTUnwrap(home.waitForExistence(timeout: 5) ? home : nil, "Home açılmadı.")
     }
 }
+
+extension GalleryUITests {
+    // Yardımcı: bir öğenin ekrandan kaybolmasını belirtilen süre kadar bekler.
+    @MainActor
+    private func waitForDisappearance(of element: XCUIElement, timeout: TimeInterval) -> Bool {
+        let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"),
+                                             object: element)
+        return XCTWaiter().wait(for: [gone], timeout: timeout) == .completed
+    }
+}

@@ -74,3 +74,10 @@ private final class HeadlineReader: NSObject, XMLParserDelegate {
         headline = IstanbulHeadline(title: cleanTitle, url: url)
     }
 }
+
+extension IstanbulHeadline {
+    // Haber bağlantısının alan adını (ör. www.trthaber.com) döndürür.
+    func sourceHost() -> String {
+        url.host ?? "TRT Haber"
+    }
+}

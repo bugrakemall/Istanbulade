@@ -105,3 +105,10 @@ struct ExplorerPlace: Identifiable, Hashable {
                       categories: [.nature], photo: 2)
     ]
 }
+
+extension ExplorerPlace {
+    // Yerin ait olduğu kategorileri virgülle ayrılmış tek metin olarak verir.
+    func categoryNames() -> String {
+        categories.map(\.rawValue).joined(separator: ", ")
+    }
+}

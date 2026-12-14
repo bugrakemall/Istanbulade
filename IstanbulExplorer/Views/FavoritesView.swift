@@ -75,3 +75,10 @@ struct FavoritesView: View {
             }
     }
 }
+
+extension FavoritesView {
+    // Kaydedilmiş favori yer sayısını döndürür.
+    func favoriteCount() -> Int {
+        favorites.count
+    }
+}

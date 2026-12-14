@@ -66,3 +66,10 @@ struct AboutView: View {
         AboutView()
     }
 }
+
+extension AboutView {
+    // Uygulama adı ve sürüm bilgisini döndürür.
+    static func versionText() -> String {
+        "Istanbul Explorer · 1.0"
+    }
+}

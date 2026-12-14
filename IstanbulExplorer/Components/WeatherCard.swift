@@ -73,3 +73,10 @@ struct WeatherCard: View {
         }
     }
 }
+
+extension WeatherCard {
+    // Sıcaklık değerini kartta gösterilen biçime çevirir.
+    static func temperatureText(_ value: Double) -> String {
+        String(format: "%.1f °C", value)
+    }
+}

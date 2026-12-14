@@ -22,3 +22,10 @@ struct IstanbulExplorerApp: App {
         }
     }
 }
+
+extension IstanbulExplorerApp {
+    // Giriş durumuna göre hangi ana ekranın gösterileceğinin adını verir.
+    static func rootScreenName(isExploring: Bool) -> String {
+        isExploring ? "ExplorerMainView" : "WelcomeView"
+    }
+}

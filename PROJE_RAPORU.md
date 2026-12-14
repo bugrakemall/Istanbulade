@@ -341,7 +341,7 @@ Aşağıdaki tablo **beklenen davranış ve test planıdır; başarılı cihaz t
 | Sekme değiştirip geri dön | Gezinme yolları karışmaz |
 | Küçük ekran / büyük yazı / VoiceOver | Taşma ve etiketsiz kontrol olup olmadığı incelenir |
 
-`Tests` klasöründe ayrı Swift dosyalarında iki birim testi, bir süre ölçümü, bir bellek ölçümü ve bir UI testi bulunur. Birim testleri giriş eşiğini ve favori kaydını sınar. Süre testi aramayı, bellek testi on galeri görselinin oluşturulmasını ölçer. Galeri UI testi simülatörde önizlemeyi açıp kapatır. Simülatörü seçtikten sonra ⌘U ile çalıştırılır. Sonuçlar Xcode Test Navigator’da görülür.
+`Tests` klasöründe ayrı Swift dosyalarında beş farklı türde test bulunur: birim, entegrasyon, API (ağ), performans ve UI. Birim testi kategori filtresini, entegrasyon testi favorilerin UserDefaults'a yazılıp geri okunmasını sınar. API testi hava durumu isteğini sahte (mock) sunucuyla internetsiz dener. Performans testi RSS haber okuyucusunun hızını ölçer. Bu dört test ekran açmaz. Yalnızca galeri UI testi simülatörde önizlemeyi açıp kapatır. Simülatörü seçtikten sonra ⌘U ile çalıştırılır. Sonuçlar Xcode Test Navigator’da görülür.
 
 ## 22. Küçük değişiklikleri nerede yapacağız?
 
@@ -393,6 +393,8 @@ Arşiv adı için gerçek öğrenci numarasını siz girmelisiniz. Geliştirme r
 **MVC / MVVM mi?** Bu küçük uygulamada veri modeli ile View dosyaları ayrılmış, kısa durum ve işlemler View içinde tutulmuştur. Ayrı bir ViewModel veya servis katmanı olmadığı için tam MVVM diye tanıtılmamalıdır.
 
 **İnternetsiz kullanılabilir mi?** Yerleri gezme, galeri ve favoriler çevrimdışı çalışır. Hava durumu kartı API’ye bağlanamazsa tekrar deneme düğmesi gösterir.
+
+**Testlerden hangisi UI testi?** Sadece GalleryUITests. O test `XCUIApplication` ile uygulamayı açıp dokunma yapar. Diğer dördü SwiftUI görünümü oluşturmaz; `ExplorerPlace`, UserDefaults, `IstanbulWeather` ve `IstanbulHeadline` kodunu doğrudan çağırır. ⌘U'da simülatörün açılması, birim test hedefinin uygulamayı test host olarak kullanmasındandır.
 
 **Tamamlanmamış ne var?** Gerçek video, ses, 15 görsel şartı, ekip isimleri, cihaz testleri ve mağaza hazırlıkları. Hangi özelliklerin çalıştığı açıkça ayrılmalıdır.
 

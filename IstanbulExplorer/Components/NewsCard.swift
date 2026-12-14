@@ -67,3 +67,11 @@ private struct ArticleBrowser: UIViewControllerRepresentable {
 
     func updateUIViewController(_ controller: SFSafariViewController, context: Context) {}
 }
+
+extension NewsCard {
+    // Haber kartının yükleme durumuna göre gösterilecek kısa mesaj.
+    static func statusMessage(failed: Bool, loaded: Bool) -> String {
+        if failed { return "News unavailable." }
+        return loaded ? "No Istanbul headlines right now." : "Loading news…"
+    }
+}

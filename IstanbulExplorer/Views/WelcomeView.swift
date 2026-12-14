@@ -55,3 +55,10 @@ struct WelcomeView: View {
 #Preview("Karşılama ekranı") {
     WelcomeView(onExplore: {})
 }
+
+extension WelcomeView {
+    // Oynat/durdur düğmesinin VoiceOver etiketini seçer.
+    static func playButtonLabel(isPlaying: Bool) -> String {
+        isPlaying ? "Pause scenery animation" : "Play scenery animation"
+    }
+}

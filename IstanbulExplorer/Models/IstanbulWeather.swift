@@ -28,3 +28,10 @@ struct IstanbulWeather: Decodable {
         return try JSONDecoder().decode(Response.self, from: data).current
     }
 }
+
+extension IstanbulWeather {
+    // Sıcaklığı tek ondalıkla ve derece işaretiyle metne çevirir.
+    func formattedTemperature() -> String {
+        String(format: "%.1f °C", temperature)
+    }
+}

@@ -50,3 +50,10 @@ struct CategoryPlacesView: View {
             }
     }
 }
+
+extension CategoryPlacesView {
+    // Açık olan kategorideki yer sayısını döndürür.
+    func placeCount() -> Int {
+        ExplorerPlace.places(in: category).count
+    }
+}

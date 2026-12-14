@@ -81,3 +81,10 @@ private struct GalleryPhoto: Identifiable {
         GalleryView()
     }
 }
+
+extension GalleryView {
+    // Galerideki görsel sayısını döndürür.
+    static func photoCount() -> Int {
+        GalleryPhoto.all.count
+    }
+}

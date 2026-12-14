@@ -150,3 +150,10 @@ struct ExplorerHomeView: View {
     }
 
 }
+
+extension ExplorerHomeView {
+    // Arama açıkken ve kapalıyken liste başlığını seçer.
+    static func listTitle(isSearching: Bool) -> String {
+        isSearching ? "Search Results" : "Popular Places"
+    }
+}

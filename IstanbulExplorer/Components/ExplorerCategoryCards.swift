@@ -25,3 +25,10 @@ struct ExplorerCategoryCards: View {
         }
     }
 }
+
+extension ExplorerCategoryCards {
+    // Büyük yazı açıksa 1, değilse 3 sütun kullanılır.
+    static func columnCount(isAccessibilitySize: Bool) -> Int {
+        isAccessibilitySize ? 1 : 3
+    }
+}

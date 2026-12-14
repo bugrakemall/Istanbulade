@@ -45,3 +45,10 @@ struct SlideToExplore: View {
         position >= 0.9
     }
 }
+
+extension SlideToExplore {
+    // Kaydırıcı konumunu 0-100 arası yüzdeye çevirir.
+    static func progressPercent(at position: Double) -> Int {
+        Int((min(max(position, 0), 1) * 100).rounded())
+    }
+}

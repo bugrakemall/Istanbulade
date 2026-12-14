@@ -32,3 +32,11 @@ struct SunsetScene: View {
         .accessibilityHidden(true)
     }
 }
+
+extension SunsetScene {
+    // Verilen saniyede manzaranın ne kadar büyütüleceğini hesaplar (12 saniyelik döngü).
+    static func scale(at seconds: Double) -> Double {
+        let angle = seconds.truncatingRemainder(dividingBy: 12) * 2 * Double.pi / 12
+        return 1.045 + 0.018 * cos(angle)
+    }
+}

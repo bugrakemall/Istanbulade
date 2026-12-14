@@ -82,3 +82,10 @@ struct PlaceDetailView: View {
         }
     }
 }
+
+extension PlaceDetailView {
+    // Kalp düğmesinin o anki erişilebilirlik metnini döndürür.
+    func favoriteButtonTitle() -> String {
+        isFavorite ? "Remove from favorites" : "Add to favorites"
+    }
+}

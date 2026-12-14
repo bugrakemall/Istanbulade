@@ -63,3 +63,10 @@ struct ExplorerMainView: View {
     ExplorerMainView()
         .dynamicTypeSize(.accessibility3)
 }
+
+extension ExplorerMainView {
+    // Alt sekme çubuğundaki dört sekmenin başlıklarını sırasıyla döndürür.
+    static func tabTitles() -> [String] {
+        ["Home", "Categories", "Favorites", "About"]
+    }
+}
